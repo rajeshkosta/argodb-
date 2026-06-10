@@ -1,4 +1,6 @@
-architecture: standalone
+architecture: replicaset
+
+replicaCount: 3
 
 auth:
   enabled: true
@@ -7,7 +9,7 @@ auth:
 
 persistence:
   enabled: true
-  storageClass: openebs-hostpath  ## ebs-sc,gp2,gp3,openebs-hostpath
+  storageClass: openebs-hostpath
   size: 5Gi
 
 resources:
@@ -26,12 +28,6 @@ tolerations:
     operator: Equal
     value: database
     effect: NoSchedule
-
-livenessProbe:
-  enabled: true
-
-readinessProbe:
-  enabled: true
 
 service:
   type: ClusterIP
