@@ -1,0 +1,38 @@
+architecture: standalone
+
+auth:
+  enabled: true
+  rootUser: admin
+  rootPassword: admin123
+
+persistence:
+  enabled: true
+  storageClass: openebs-hostpath  ## ebs-sc,gp2,gp3,openebs-hostpath
+  size: 5Gi
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+
+nodeSelector:
+  workload: database
+
+tolerations:
+  - key: dedicated
+    operator: Equal
+    value: database
+    effect: NoSchedule
+
+livenessProbe:
+  enabled: true
+
+readinessProbe:
+  enabled: true
+
+service:
+  type: ClusterIP
+  port: 27017
