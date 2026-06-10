@@ -1,0 +1,72 @@
+architecture: replication
+
+auth:
+  enabled: false
+  # Agar password chahiye:
+  # password: "redis123"
+
+master:
+  persistence:
+    enabled: true
+    storageClass: openebs-hostpath
+    size: 2Gi
+
+  nodeSelector:
+    workload: database
+
+  tolerations:
+    - key: dedicated
+      operator: Equal
+      value: database
+      effect: NoSchedule
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  livenessProbe:
+    enabled: true
+
+  readinessProbe:
+    enabled: true
+
+  startupProbe:
+    enabled: true
+
+replica:
+  replicaCount: 3
+
+  persistence:
+    enabled: true
+    storageClass: openebs-hostpath
+    size: 2Gi
+
+  nodeSelector:
+    workload: database
+
+  tolerations:
+    - key: dedicated
+      operator: Equal
+      value: database
+      effect: NoSchedule
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  livenessProbe:
+    enabled: true
+
+  readinessProbe:
+    enabled: true
+
+  startupProbe:
+    enabled: true
